@@ -1,0 +1,20 @@
+header .bar{display:block;padding-block:22px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.admin button{width:auto;margin:0}
+.admin button[aria-pressed=true]{background:var(--red);color:var(--on)}
+.orders{display:grid;gap:12px}
+.order{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px}
+.order p{margin:4px 0}
+.order .top{display:flex;justify-content:space-between;gap:12px;font-size:18px}
+.order .state{flex:none;font-size:14px;font-weight:600;color:var(--red)}
+.order .memo{background:var(--soft);border-radius:8px;padding:8px 10px;white-space:pre-wrap}
+.order time{font-size:14px}
+.order .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.order:not([data-status=new]){border-style:dashed}
+.order:not([data-status=new]) .state{color:inherit}
+.order[data-status=canceled] strong{text-decoration:line-through}
+.stats{width:100%;margin-top:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.stats th,.stats td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line)}
+.stats th:first-child{text-align:left}
+.stats tr:last-child>*{border:0;font-weight:600}
+@media(max-width:820px){.admin aside{order:-1}}

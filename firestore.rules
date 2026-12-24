@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /orders/{id} {
+      function text(v, min, max) {
+        return v is string && v.size() >= min && v.size() <= max;
+      }
+      // 로그인 없이 누구나 볼 수 있습니다 (관리자 화면을 보호하지 않는 설정)
+      allow read, delete: if true;
+      allow create: if request.resource.data.keys().hasOnly(['bean', 'temp', 'place', 'name', 'memo', 'status', 'createdAt'])
+        && id.size() <= 40
+        && text(request.resource.data.bean, 1, 40)
+        && text(request.resource.data.temp, 1, 10)
+        && text(request.resource.data.place, 1, 60)
+        && text(request.resource.data.name, 1, 20)
+        && text(request.resource.data.memo, 0, 200)
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+      // 주문 내용은 못 바꾸고 처리 상태만 바꿀 수 있습니다
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new', 'done', 'canceled'];
+    }
+  }
+}

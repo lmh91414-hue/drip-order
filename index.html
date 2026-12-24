@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘만 드립 주문 설문</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f10);--ink:light-dark(#2b1214,#fbeaea);--soft:light-dark(#fde6e6,#3a1c1f);--line:light-dark(#b98a8c,#8d5b5f);--red:light-dark(#c4202b,#ff8a8f);--field:light-dark(#c4202b,#8f1620);--on:light-dark(#fff,#1d0f10)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans KR',sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,legend{font-family:'Do Hyeon','IBM Plex Sans KR',sans-serif;font-weight:400;line-height:1.1;margin:0}
+.w{max-width:1080px;margin:auto;padding-inline:20px}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+header{background:var(--field);color:#fff}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);align-items:end;gap:16px}
+header div div{padding-block:36px}
+h1{font-size:clamp(38px,8vw,52px)}
+header p{margin:12px 0 0;font-size:17px}
+header svg{display:block;width:100%}
+#fill{transition:y .6s}
+.drop{animation:d 1.4s infinite ease-in}
+@keyframes d{0%{transform:none;opacity:1}80%,100%{transform:translateY(46px);opacity:0}}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding-block:28px 56px;align-items:start}
+.note{margin:0 0 8px;font-size:14px}
+fieldset{border:0;margin:0;padding:24px 0}
+legend{font-size:25px;padding:0;margin-bottom:12px}
+legend small{font:400 14px 'IBM Plex Sans KR',sans-serif;color:var(--red)}
+.o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.o label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;min-height:48px}
+.o label:has(:checked){background:var(--soft);border-color:var(--red)}
+.o input{accent-color:var(--red);width:20px;height:20px;margin:2px 0 0;flex:none}
+.o span{flex:1}.o small{display:block;font-size:14px}
+.err{color:var(--red);font-weight:600;margin:10px 0 0}
+.f{display:block;width:100%;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;min-height:48px}
+button{font:600 16px 'IBM Plex Sans KR',sans-serif;min-height:48px;width:100%;border-radius:10px;border:1.5px solid var(--red);background:none;color:var(--red);cursor:pointer;padding:0 16px;margin-top:10px}
+button.p{background:var(--red);color:var(--on)}
+button:disabled{opacity:.6;cursor:wait}
+aside{position:sticky;top:20px;background:var(--soft);border-radius:14px;padding:22px}
+h2{font-size:26px}
+pre{font:inherit;white-space:pre-wrap;margin:14px 0}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:16px}aside{position:static}}
+@media(max-width:600px){header .w{grid-template-columns:minmax(0,1fr) 128px}header div div{padding-block:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>if(new URLSearchParams(location.search).has('test'))document.documentElement.classList.add('is-admin')</script>
+<style>.is-admin #form,.is-admin header,.is-admin aside{visibility:hidden}.is-admin:has(.admin) :is(header,aside){visibility:visible}</style></head><body>
+<header><div class="w"><div><h1>오늘만 드립<br>주문 설문</h1><p>질문 5개에 답하면 주문이 접수돼요.</p><p id="prog" role="status">필수 질문 4개 중 0개 답변</p></div>
+<svg viewBox="0 0 240 250" aria-hidden="true">
+<defs><clipPath id="c"><path d="M66 150H174L186 232Q187 244 175 244H65Q53 244 54 232Z"/></clipPath></defs>
+<path d="M52 34H188L142 112H98Z" fill="#fff"/><path d="M64 26H176L140 90H100Z" fill="#ffd9d9"/><ellipse cx="120" cy="28" rx="56" ry="10" fill="#4a2015"/><ellipse cx="114" cy="27" rx="28" ry="4" fill="#8a4b2f"/>
+<path d="M186 48q32 0 26 24t-46 14" fill="none" stroke="#fff" stroke-width="9"/><rect x="78" y="110" width="84" height="11" rx="5" fill="#ffd23f"/>
+<circle class="drop" cx="120" cy="130" r="5" fill="#4a2015"/>
+<g clip-path="url(#c)"><rect x="50" y="145" width="140" height="105" fill="#ffffff55"/><rect id="fill" x="50" y="236" width="140" height="110" fill="#4a2015"/></g>
+<path d="M66 150H174L186 232Q187 244 175 244H65Q53 244 54 232Z" fill="none" stroke="#fff" stroke-width="5"/><path d="M178 172q34 2 30 28t-25 22" fill="none" stroke="#fff" stroke-width="7"/>
+</svg></div></header>
+<main class="w"><form id="form" novalidate>
+<p class="note">* 표시는 필수 질문이에요.</p>
+<fieldset id="q-bean"><legend>1. 오늘은 어떤 원두로 내릴까요? <small>*</small></legend><div class="o"></div></fieldset>
+<fieldset id="q-temp"><legend>2. 따뜻하게 드릴까요, 차갑게 드릴까요? <small>*</small></legend><div class="o"></div></fieldset>
+<fieldset id="q-place"><legend>3. 어디로 배달해 드릴까요? <small>*</small></legend><input class="f" id="place" maxlength="60" placeholder="예: 3층 회의실, 302호" aria-label="배달 장소"></fieldset>
+<fieldset id="q-nick"><legend>4. 어떤 이름으로 불러 드릴까요? <small>*</small></legend><input class="f" id="nick" maxlength="20" placeholder="이름이나 닉네임" aria-label="이름이나 닉네임"></fieldset>
+<fieldset><legend>5. 요청사항이나 하고 싶은 말을 남겨 주세요. <small>선택</small></legend><textarea class="f" id="memo" rows="3" maxlength="200" placeholder="예: 연하게, 얼음 적게" aria-label="요청사항이나 하고 싶은 말"></textarea></fieldset>
+</form>
+<aside><h2>주문서</h2><pre id="sum"></pre>
+<button class="p" id="go" type="submit" form="form">주문 보내기</button><p class="err" id="miss" role="alert" hidden></p>
+<div id="done" hidden><p role="status">주문이 접수됐어요. 맛있게 내려 드릴게요!</p><button id="again" type="button">새 주문 쓰기</button></div></aside></main>
+<script type="module">
+import{firebaseConfig,HOST}from'./config.js';
+import{sendOrder}from'./orders.js';
+// 메뉴: [이름, 설명]
+const M={bean:[['일반','모모스커피 에스쇼콜라'],['디카페인','모모스커피 코스타리카 로스 산토스']],temp:[['HOT',''],['ICE','']]};
+if(document.documentElement.classList.contains('is-admin'))(await import('./admin.js')).start(M);
+else{
+const $=i=>document.getElementById(i),R=['bean','temp'],W=['place','nick'],label={bean:'원두',temp:'온도',place:'배달 장소',nick:'이름'};
+for(const k in M)document.querySelector(`#q-${k} .o`).innerHTML=M[k].map(([n,d],i)=>`<label><input type="radio" name="${k}" value="${i}"><span>${n}${d?`<small>${d}</small>`:''}</span></label>`).join('');
+const pick=k=>{const e=document.querySelector(`[name=${k}]:checked`);return e?M[k][e.value]:null};
+const missing=()=>[...R.filter(k=>!pick(k)),...W.filter(k=>!$(k).value.trim())];
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+let id=newId(),busy=false;
+const draw=()=>{
+ const one=k=>{const x=pick(k);return x?x[0]+(x[1]?` (${x[1]})`:''):'아직 안 골랐어요'},txt=k=>$(k).value.trim()||'아직 안 적었어요',memo=$('memo').value.trim();
+ $('sum').textContent=[`원두: ${one('bean')}`,`온도: ${one('temp')}`,`배달 장소: ${txt('place')}`,`이름: ${txt('nick')}`,...(memo?[`요청사항: ${memo}`]:[])].join('\n');
+ const a=4-missing().length;$('prog').textContent=`필수 질문 4개 중 ${a}개 답변`;$('fill').setAttribute('y',236-a*19);
+};
+const fail=t=>{$('miss').textContent=t;$('miss').hidden=false};
+const lock=b=>{busy=b;$('go').disabled=b;$('go').textContent=b?'보내는 중…':'주문 보내기';document.querySelectorAll('fieldset').forEach(f=>f.disabled=b)};
+$('form').addEventListener('input',()=>{$('miss').hidden=true;draw()});
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(busy||$('go').hidden)return;$('miss').hidden=true;
+ const m=missing();
+ if(m.length){fail('남은 필수 질문: '+m.map(k=>label[k]).join(', '));const q=$('q-'+m[0]);q.scrollIntoView({block:'center'});q.querySelector('input').focus({preventScroll:true});return}
+ if(!firebaseConfig.projectId){fail('아직 저장소와 연결되지 않았어요. config.js를 설정해 주세요.');return}
+ const order={id,bean:pick('bean')[0],temp:pick('temp')[0],place:$('place').value.trim(),name:$('nick').value.trim(),memo:$('memo').value.trim()};
+ lock(true);
+ try{
+  await sendOrder(order,firebaseConfig,HOST);
+  lock(false);document.querySelectorAll('fieldset').forEach(f=>f.disabled=true);$('go').hidden=true;$('done').hidden=false;$('again').focus();
+ }catch{lock(false);fail('접수를 확인하지 못했어요. 잠시 뒤 다시 눌러 주세요.')}
+});
+$('again').onclick=()=>{$('form').reset();id=newId();document.querySelectorAll('fieldset').forEach(f=>f.disabled=false);$('done').hidden=true;$('go').hidden=false;draw();scrollTo(0,0)};
+draw();
+}</script></body></html>
