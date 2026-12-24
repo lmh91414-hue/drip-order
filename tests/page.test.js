@@ -123,3 +123,21 @@ test('관리자: 휴대폰 폭에서 가로로 넘치지 않는다', async () =>
   await a.locator('.order').waitFor();
   assert.ok(await a.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
+test('관리자: 완료를 누르고 바로 창을 닫아도 저장된다', async () => {
+  await order(page);
+  const a = await open('?test');
+  await a.locator('.order').getByRole('button', { name: '완료', exact: true }).evaluate(b => { b.click(); location.href = 'about:blank'; });
+  let v;
+  for (let i = 0; i < 40 && v !== 'done'; i++) { v = (await saved())[0].fields.status.stringValue; await new Promise(r => setTimeout(r, 50)); }
+  assert.equal(v, 'done');
+});
+test('관리자: 저장에 실패하면 완료로 보이지 않고 안내가 나온다', async () => {
+  await order(page);
+  const a = await open('?test');
+  await a.locator('.order').waitFor();
+  await ctx.route('**/documents/orders/**', r => r.abort());
+  await a.route('**/Write/channel**', r => r.abort());
+  await a.locator('.order').getByRole('button', { name: '완료', exact: true }).click();
+  await a.getByText('처리하지 못했어요').waitFor({ timeout: 3000 });
+  assert.equal(await a.locator('.order[data-status=new]').count(), 1);
+});

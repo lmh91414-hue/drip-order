@@ -38,3 +38,15 @@ export async function sendOrder({ id, ...order }, { projectId, apiKey }, host, f
   // 응답을 놓쳐 다시 보낸 주문이면 이미 저장돼 있습니다
   if (!res.ok && !(await fetcher(`${host}/v1/${name}?${key}`)).ok) throw new Error('주문 저장 실패');
 }
+
+// keepalive: 누른 직후 창을 닫아도 요청이 끝까지 전송됩니다
+async function change(id, { projectId, apiKey }, host, params, init) {
+  const res = await fetch(`${host}/v1/projects/${projectId}/databases/(default)/documents/orders/${id}?${params}key=${apiKey}`, { ...init, keepalive: true });
+  if (!res.ok) throw new Error('주문 처리 실패');
+}
+export const setStatus = (id, status, config, host) => change(id, config, host, 'updateMask.fieldPaths=status&currentDocument.exists=true&', {
+  method: 'PATCH',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ fields: { status: { stringValue: status } } }),
+});
+export const deleteOrder = (id, config, host) => change(id, config, host, '', { method: 'DELETE' });

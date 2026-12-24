@@ -1,7 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
-import { initializeFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+import { initializeFirestore, collection, query, where, orderBy, onSnapshot } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 import { firebaseConfig, HOST } from './config.js';
-import { STATUS, dayStart, isToday, formatTime, stats, toCsv } from './orders.js';
+import { STATUS, dayStart, isToday, formatTime, stats, toCsv, setStatus, deleteOrder } from './orders.js';
 
 const TITLE = '오늘만 드립 주문 관리';
 const NEXT = { new: [['완료', 'done'], ['취소', 'canceled']], done: [['접수로 되돌리기', 'new']], canceled: [['접수로 되돌리기', 'new']] };
@@ -60,18 +60,19 @@ export function start(menu) {
   }
 
   function card(o) {
-    const act = (text, run) => el('button', { type: 'button', textContent: text, onclick: async () => {
-      try { await run(); } catch (e) { console.error(e); fail('처리하지 못했어요. 다시 눌러 주세요.'); }
+    const act = (text, run) => el('button', { type: 'button', textContent: text, onclick: async ({ target }) => {
+      target.disabled = true;
+      try { await run(); fail(''); } catch (e) { console.error(e); fail('처리하지 못했어요. 다시 눌러 주세요.'); }
+      target.disabled = false;
     } });
-    const ref = doc(db, 'orders', o.id);
     const e = el('article', { className: 'order' },
       el('div', { className: 'top' }, el('strong', { textContent: `${o.bean} · ${o.temp}` }), el('span', { className: 'state', textContent: STATUS[o.status] })),
       el('p', { textContent: `${o.name} · ${o.place}` }),
       ...(o.memo ? [el('p', { className: 'memo', textContent: o.memo })] : []),
       el('time', { textContent: formatTime(o.createdAt) }),
       el('div', { className: 'acts' },
-        ...NEXT[o.status].map(([text, status]) => act(text, () => updateDoc(ref, { status }))),
-        act('삭제', async () => { if (confirm(`${o.name} 님의 주문을 삭제할까요? 되돌릴 수 없어요.`)) await deleteDoc(ref); })));
+        ...NEXT[o.status].map(([text, status]) => act(text, () => setStatus(o.id, status, firebaseConfig, HOST))),
+        act('삭제', async () => { if (confirm(`${o.name} 님의 주문을 삭제할까요? 되돌릴 수 없어요.`)) await deleteOrder(o.id, firebaseConfig, HOST); })));
     e.dataset.status = o.status;
     return e;
   }
