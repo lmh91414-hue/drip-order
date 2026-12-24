@@ -141,3 +141,8 @@ test('관리자: 저장에 실패하면 완료로 보이지 않고 안내가 나
   await a.getByText('처리하지 못했어요').waitFor({ timeout: 3000 });
   assert.equal(await a.locator('.order[data-status=new]').count(), 1);
 });
+test('주문 페이지: 가게정보가 보이고 휴대폰 폭에서 넘치지 않는다', async () => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  assert.ok(await page.getByText('가게정보: 연세대학교재활학교 중학교 3학년 1반', { exact: true }).isVisible());
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
